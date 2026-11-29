@@ -88,31 +88,56 @@ body {
 
 .navegacao {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  gap: 10px;
+  justify-content: center;
+  gap: 8px;
   margin-bottom: 10px;
 }
 
-.navegacao button {
+.controle-ano,
+.controle-mes {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+}
+
+.controle-ano button,
+.controle-mes button {
+  width: 32px;
+  height: 32px;
   border: 1px solid var(--borda);
   background: white;
   color: var(--lilas-escuro);
   border-radius: 8px;
-  padding: 8px 13px;
-  font-size: 17px;
+  font-size: 19px;
   cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
 }
 
-.navegacao button:hover {
+.controle-ano button:hover,
+.controle-mes button:hover {
   background: #EEEAF5;
 }
 
-#mesAno {
+#anoCalendario {
+  color: var(--lilas-escuro);
+  font-size: 23px;
+  font-weight: 700;
+  text-align: center;
+  min-width: 62px;
+}
+
+#nomeMes {
   color: var(--lilas-escuro);
   font-size: 20px;
   font-weight: 700;
   text-align: center;
+  min-width: 105px;
 }
 
 #calendario {
@@ -462,11 +487,26 @@ body {
 
   .marca h1 { font-size: 22px; }
 
-  #mesAno { font-size: 17px; }
+  #anoCalendario {
+  font-size: 20px;
+}
 
-  .navegacao button {
-    padding: 7px 11px;
-  }
+#nomeMes {
+  font-size: 17px;
+}
+
+.controle-ano,
+.controle-mes {
+  gap: 7px;
+}
+
+.controle-ano button,
+.controle-mes button {
+  width: 29px;
+  height: 29px;
+  padding: 0;
+  font-size: 18px;
+}
 
   #calendario { gap: 3px; }
 
@@ -527,11 +567,21 @@ body {
     </div>
   </header>
 
-  <nav class="navegacao">
+ <nav class="navegacao">
+
+  <div class="controle-ano">
+    <button type="button" onclick="mudarAno(-1)" aria-label="Ano anterior">‹</button>
+    <div id="anoCalendario">2027</div>
+    <button type="button" onclick="mudarAno(1)" aria-label="Próximo ano">›</button>
+  </div>
+
+  <div class="controle-mes">
     <button type="button" onclick="mudarMes(-1)" aria-label="Mês anterior">‹</button>
-    <div id="mesAno">Janeiro 2027</div>
+    <div id="nomeMes">Janeiro</div>
     <button type="button" onclick="mudarMes(1)" aria-label="Próximo mês">›</button>
-  </nav>
+  </div>
+
+</nav>
 
   <div id="calendario">
     <div class="carregando">Carregando calendário...</div>
@@ -811,9 +861,14 @@ function mudarMes(direcao) {
   carregarMes();
 }
 
+function mudarAno(direcao) {
+  anoAtual += direcao;
+  carregarMes();
+}
+
 function carregarMes() {
-  document.getElementById('mesAno').textContent =
-    NOMES_MESES[mesAtual] + ' ' + anoAtual;
+ document.getElementById('anoCalendario').textContent = anoAtual;
+document.getElementById('nomeMes').textContent = NOMES_MESES[mesAtual];
 
   if (!usuarioAtual) {
     document.getElementById('calendario').innerHTML =
@@ -826,9 +881,8 @@ function carregarMes() {
 
   const inicioMes = `${anoAtual}-${String(mesAtual + 1).padStart(2, '0')}-01T00:00`;
   const proximoMes = mesAtual === 11
-    ? '2028-01-01T00:00'
-    : `${anoAtual}-${String(mesAtual + 2).padStart(2, '0')}-01T00:00`;
-
+  ? `${anoAtual + 1}-01-01T00:00`
+  : `${anoAtual}-${String(mesAtual + 2).padStart(2, '0')}-01T00:00`;
   const consulta = query(
     collection(db, 'eventos'),
     where('inicio', '>=', inicioMes),
