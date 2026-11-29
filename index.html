@@ -855,8 +855,15 @@ let bloqueado = false;
 function mudarMes(direcao) {
   mesAtual += direcao;
 
-  if (mesAtual < 0) mesAtual = 11;
-  if (mesAtual > 11) mesAtual = 0;
+  if (mesAtual < 0) {
+    mesAtual = 11;
+    anoAtual--;
+  }
+
+  if (mesAtual > 11) {
+    mesAtual = 0;
+    anoAtual++;
+  }
 
   carregarMes();
 }
@@ -865,6 +872,9 @@ function mudarAno(direcao) {
   anoAtual += direcao;
   carregarMes();
 }
+
+window.mudarMes = mudarMes;
+window.mudarAno = mudarAno;
 
 function carregarMes() {
  document.getElementById('anoCalendario').textContent = anoAtual;
