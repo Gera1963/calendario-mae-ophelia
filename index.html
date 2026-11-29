@@ -250,6 +250,7 @@ body {
   font-size: 9px;
   opacity: .88;
   overflow-wrap: anywhere;
+  font-weight: 400;
 }
 
 .mais {
@@ -1075,8 +1076,14 @@ function criarBotaoEvento(evento) {
     ? (abreviacoes[detalhe.trim().toLocaleLowerCase('pt-BR')] || detalhe)
     : '';
 
-  nome.textContent = nomeExibido +
-    (detalheExibido ? ' — ' + detalheExibido : '');
+  nome.textContent = nomeExibido;
+
+if (detalheExibido) {
+  const especialidade = document.createElement('span');
+  especialidade.className = 'especialidade';
+  especialidade.textContent = ' — ' + detalheExibido;
+  nome.appendChild(especialidade);
+}
 
   botao.appendChild(hora);
   botao.appendChild(nome);
