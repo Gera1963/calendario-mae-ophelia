@@ -1003,23 +1003,29 @@ function desenharCalendario() {
       .filter(evento => evento.inicio.substring(0, 10) === chaveData)
       .sort((a, b) => a.inicio.localeCompare(b.inicio));
 
-    if (eventosDoDia.length > 0) {
-      lista.appendChild(criarBotaoEvento(eventosDoDia[0]));
+    
+if (eventosDoDia.length > 0) {
+  lista.appendChild(criarBotaoEvento(eventosDoDia[0]));
 
-      if (eventosDoDia.length > 1) {
-        const mais = document.createElement('button');
-        mais.type = 'button';
-        mais.className = 'mais';
-        mais.textContent = '+' + (eventosDoDia.length - 1) + ' mais';
+  if (eventosDoDia.length > 1) {
+    lista.appendChild(criarBotaoEvento(eventosDoDia[1]));
+  }
 
-        mais.onclick = function(e) {
-          e.stopPropagation();
-          abrirListaDia(chaveData, eventosDoDia);
-        };
+  if (eventosDoDia.length > 2) {
+    const mais = document.createElement('button');
+    mais.type = 'button';
+    mais.className = 'mais';
+    mais.textContent = 'Ver todas';
 
-        lista.appendChild(mais);
-      }
-    }
+    mais.onclick = function(e) {
+      e.stopPropagation();
+      abrirListaDia(chaveData, eventosDoDia);
+    };
+
+    lista.appendChild(mais);
+  }
+}
+
 
     conteudo.appendChild(numero);
     conteudo.appendChild(lista);
@@ -1048,23 +1054,32 @@ function criarBotaoEvento(evento) {
   const nome = document.createElement('span');
   nome.className = 'nome';
 
-  nome.textContent = ehVivre
+  const nomeExibido = ehVivre
     ? 'Vivrê (' + String(evento.vivreNumero).padStart(2, '0') + ')'
     : partes.nome;
-
-  botao.appendChild(hora);
-  botao.appendChild(nome);
 
   const detalhe = ehVivre
     ? (partes.especialidade || 'Day Care')
     : partes.especialidade;
 
-  if (detalhe) {
-    const especialidade = document.createElement('span');
-    especialidade.className = 'especialidade';
-    especialidade.textContent = detalhe;
-    botao.appendChild(especialidade);
-  }
+  const abreviacoes = {
+    'cardiologista': 'Cardio',
+    'neurologista': 'Neuro',
+    'endocrinologista': 'Endocrino',
+    'fisioterapia': 'Fisio',
+    'aparelhos auditivos': 'Ap. Áudio',
+    'consulta médica': 'Cons. Médica'
+  };
+
+  const detalheExibido = detalhe
+    ? (abreviacoes[detalhe.trim().toLocaleLowerCase('pt-BR')] || detalhe)
+    : '';
+
+  nome.textContent = nomeExibido +
+    (detalheExibido ? ' — ' + detalheExibido : '');
+
+  botao.appendChild(hora);
+  botao.appendChild(nome);
 
   botao.onclick = function(e) {
     e.stopPropagation();
